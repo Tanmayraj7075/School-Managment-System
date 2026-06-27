@@ -1,0 +1,75 @@
+/* Reset & Layout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  overflow: hidden;
+  position: relative;
+  color: white;
+}
+
+/* Success Message */
+h3 {
+  background: rgba(108, 9, 9, 0.1);
+  padding: 20px 40px;
+  border-radius: 15px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #27b318;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  z-index: 1;
+  animation: fadeIn 2s ease-in-out, pulse 2s infinite;
+}
+
+h3::before {
+  content: "✔ ";
+  color: #27b318;
+  font-size: 1.8rem;
+  margin-right: 8px;
+}
+
+/* Button Styling */
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #6d6ded, #a221b0);
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 30px;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  z-index: 1;
+  animation: fadeIn 3s ease-in-out;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #27b318, #5fdc82);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}

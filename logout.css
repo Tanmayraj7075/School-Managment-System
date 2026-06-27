@@ -1,0 +1,152 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body background with dark gradient */
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e1e2f, #2c3e50, #1b2735);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+/* Animated background gradient */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating particles effect */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 2px, transparent 2px);
+  background-size: 50px 50px;
+  top: -50%;
+  left: -50%;
+  animation: moveStars 60s linear infinite;
+  z-index: 0;
+}
+
+@keyframes moveStars {
+  from { transform: translate(0,0); }
+  to { transform: translate(50px, 50px); }
+}
+
+/* Navbar */
+nav {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 15px 25px;
+  text-align: center;
+  animation: slideDown 1s ease;
+  z-index: 1;
+}
+
+nav .logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+/* Logout Section */
+.logout-section {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 40px 60px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(15px);
+  animation: fadeIn 1.2s ease-in-out;
+  z-index: 1;
+}
+
+.logout-section h1 {
+  font-size: 2.2rem;
+  color: #fff;
+  margin-bottom: 15px;
+  animation: glow 2s infinite alternate;
+}
+
+.logout-section p {
+  font-size: 1.1rem;
+  color: #ddd;
+  margin-bottom: 25px;
+  animation: fadeInUp 1.5s ease-in-out;
+}
+
+/* Buttons */
+.btn, .btn-outline {
+  display: inline-block;
+  margin: 8px;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  z-index: 1;
+  position: relative;
+}
+
+/* Primary button */
+.btn {
+  background: #4facfe;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+}
+
+.btn:hover {
+  background: #00f2fe;
+  transform: scale(1.05);
+}
+
+/* Outline button */
+.btn-outline {
+  border: 2px solid #fff;
+  color: #fff;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: #fff;
+  color: #2c3e50;
+  transform: scale(1.05);
+}
+
+/* ---------------- Animations ---------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #4facfe, 0 0 30px #00f2fe; }
+  to { text-shadow: 0 0 20px #fff, 0 0 40px #4facfe, 0 0 60px #00f2fe; }
+}

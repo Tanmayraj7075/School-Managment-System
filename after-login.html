@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>After Login Page - RT International Public School</title>
+  <link rel="stylesheet" href="after-login.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">🏫 <span>RT International Public School</span></div>
+    <ul class="nav-links">
+      <li><a href="dashboard.html" class="T">Dashboard</a></li>
+      <li><a href="logout.html" class="logout-btn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <section class="welcome-section">
+    <h1>Welcome to RTI Public School 🎉</h1>
+    <p>You have successfully logged in to the our school.</p>
+    <a href="dashboard.html" class="btn">Go to Dashboard</a>
+  </section>
+
+  <script>
+    // If not logged in, block access
+    if(localStorage.getItem("loggedIn") !== "true"){
+      alert("Please login first!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable - RT International Public School</title>
+  <link rel="stylesheet" href="timetable.css">
+</head>
+<body>
+  <nav>
+    <div class="logo"> 🏫 RT International Public School</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="students.html">Students</a></li>
+      <li><a href="teachers.html">Teachers</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="timetable.html" class="active">Timetable</a></li>
+      <li><a href="logout.html" class="logout-btn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <section class="timetable-section">
+    <h1>Class Timetable</h1>
+    <p>Weekly schedule for classes </p>
+
+    <table class="timetable-table" border="1">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>08:00 - 09:00</th>
+          <th>09:00 - 10:00</th>
+          <th>10:00 - 11:00</th>
+          <th>11:00 - 12:00</th>
+          <th>12:00 - 01:00</th>
+          <th>01:00 - 02:00</th>
+          <th>02:00 - 03:00</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Monday</td>
+          <td class="editable">Math</td>
+          <td class="editable">Science</td>
+          <td class="editable">English</td>
+          <td class="editable">History</td>
+          <td rowspan="5" class="lunch">Lunch</td>
+          <td class="editable">Geography</td>
+          <td class="editable">Sports</td>
+        </tr>
+        <tr>
+          <td>Tuesday</td>
+          <td class="editable">Science</td>
+          <td class="editable">Math</td>
+          <td class="editable">English</td>
+          <td class="editable">Chemistry</td>
+          <td class="editable">Computer</td>
+          <td class="editable">Music</td>
+        </tr>
+        <tr>
+          <td>Wednesday</td>
+          <td class="editable">English</td>
+          <td class="editable">Math</td>
+          <td class="editable">Biology</td>
+          <td class="editable">Geography</td>
+          <td class="editable">History</td>
+          <td class="editable">Sports</td>
+        </tr>
+        <tr>
+          <td>Thursday</td>
+          <td class="editable">Physics</td>
+          <td class="editable">Math</td>
+          <td class="editable">Science</td>
+          <td class="editable">English</td>
+          <td class="editable">Computer</td>
+          <td class="editable">Art</td>
+        </tr>
+        <tr>
+          <td>Friday</td>
+          <td class="editable">Math</td>
+          <td class="editable">English</td>
+          <td class="editable">Science</td>
+          <td class="editable">History</td>
+          <td class="editable">Computer</td>
+          <td class="editable">Sports</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    // ✅ Make timetable cells editable
+    document.querySelectorAll(".editable").forEach(cell => {
+      cell.addEventListener("click", function() {
+        // If already editing, do nothing
+        if (this.querySelector("input")) return;
+
+        let currentText = this.innerText;
+        this.innerHTML = `<input type="text" class="edit-box" value="${currentText}">`;
+        let input = this.querySelector("input");
+
+        input.focus();
+
+        // Save on Enter key
+        input.addEventListener("keypress", function(e) {
+          if (e.key === "Enter") {
+            cell.innerText = this.value;
+          }
+        });
+
+        // Save on blur (clicking outside)
+        input.addEventListener("blur", function() {
+          cell.innerText = this.value;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classes - RT International Public School</title>
+  <link rel="stylesheet" href="classes.css">
+</head>
+<body>
+  <nav>
+    <div class="logo"> 🏫 RT International Public School</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="students.html">Students</a></li>
+      <li><a href="teachers.html">Teachers</a></li>
+      <li><a href="classes.html" class="active">Classes</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="logout.html" class="logout-btn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <section class="class-section">
+    <h1>Class Management</h1>
+    <p>View and manage all classes in the school.</p>
+
+    <table class="class-table" border="1" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Class Name</th>
+          <th>Section</th>
+          <th>Class Teacher</th>
+          <th>Strength</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="classTableBody">
+        <tr>
+          <td>10th</td>
+          <td>A</td>
+          <td>Anita Verma</td>
+          <td>42</td>
+          <td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+        </tr>
+
+        <tr>
+          <td>09th</td>
+          <td>B</td>
+          <td>Rajesh Kumar</td>
+          <td>38</td>
+          <td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+       <!-- Add New Class Form -->
+    <div class="form-container">
+      <h3>Add New Class</h3>
+      <input type="text" id="className" placeholder="Class Name" required>
+      <input type="text" id="section" placeholder="Section" required>
+      <input type="text" id="teacher" placeholder="Class Teacher" required>
+      <input type="number" id="strength" placeholder="Strength" required>
+      <button onclick="addClass()">Add Class</button>
+    </div>
+    
+  </section>
+
+  <script>
+    function addClass() {
+      const className = document.getElementById("className").value;
+      const section = document.getElementById("section").value;
+      const teacher = document.getElementById("teacher").value;
+      const strength = document.getElementById("strength").value;
+
+      if (!className || !section || !teacher || !strength) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      const table = document.getElementById("classTableBody");
+      const row = table.insertRow();
+
+      row.innerHTML = `
+        <td>${className}</td>
+        <td>${section}</td>
+        <td>${teacher}</td>
+        <td>${strength}</td>
+        <td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+      `;
+
+      // Clear form inputs
+      document.getElementById("className").value = "";
+      document.getElementById("section").value = "";
+      document.getElementById("teacher").value = "";
+      document.getElementById("strength").value = "";
+    }
+
+    function deleteRow(btn) {
+      const row = btn.parentNode.parentNode;
+      row.remove();
+    }
+  </script>
+</body>
+</html>
